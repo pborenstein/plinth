@@ -1,18 +1,19 @@
 ---
 phase: none
 phase_name: Between Phases
-updated: 2026-12-01
-last_commit: 65c7f49
+updated: 2026-12-02
+last_commit: 6436c52
 ---
 
 ## Current Focus
 
-Phase 6 closed out. Removed emoji markers from releaserator and git-workflow-hooks output (DEC-016).
+No active phase. Released v1.4.1 with the emoji marker fixes (DEC-016).
 
 ## Active Tasks
 
-- [ ] Push main (unpushed commits since v1.4.0)
-- [ ] Release with releaserator so installed copies pick up the emoji fixes
+- [x] Push main
+- [x] Release v1.4.1
+- [ ] Update installed plinth from the tianquiztli marketplace (`/plugin`)
 
 ## Blockers
 
@@ -20,7 +21,7 @@ None.
 
 ## Context
 
-- Latest release: v1.4.0. Unreleased: releaserator and git-workflow-hooks emoji fixes
+- Latest release: v1.4.1 (releaserator and git-workflow-hooks use plain-text markers)
 - Breaking changes now use a `**BREAKING**` prefix, not a warning-sign emoji
 - Repos with the pre-push hook already installed keep the old message until the skill is rerun
 - Chronicle entries 1-14 have per-phase duplicate numbers (historical); 15+ are global and unique
@@ -28,4 +29,4 @@ None.
 
 ## Next Session
 
-Push and run releaserator (fix-only changes, expect a patch bump to v1.4.1).
+Pick new work. Candidate: the deferred skill-validator pass.

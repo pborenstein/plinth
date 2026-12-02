@@ -2,7 +2,7 @@
 
 Living document tracking progress on the Claude Code plugin for project environment setup.
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-02
 
 ---
 
@@ -16,7 +16,7 @@ Living document tracking progress on the Claude Code plugin for project environm
 | Phase 3: Token-Efficient Documentation | Complete | Optimize documentation system for LLM token efficiency | Merged via PR #2 |
 | Phase 4: Release Management | Complete | Releaserator skill, documentation polish | v1.1.0-v1.1.5 |
 | Phase 5: Workflow Protection | Complete | Git hooks to prevent workflow mistakes | v1.2.0 |
-| Phase 6: Spec Alignment | Complete | Align with agentskills.io specification | v1.2.1-v1.4.0 |
+| Phase 6: Spec Alignment | Complete | Align with agentskills.io specification | v1.2.1-v1.4.1 |
 
 ---
 
@@ -41,7 +41,7 @@ No active phase. Next phase starts when new work is identified.
 
 **Deferred**: Validate all skills against spec with skill-validator
 
-**Releases**: v1.2.1, v1.2.2, v1.3.0, v1.4.0
+**Releases**: v1.2.1, v1.2.2, v1.3.0, v1.4.0, v1.4.1
 
 See: chronicles/phase-6-spec-alignment.md
 
