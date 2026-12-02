@@ -67,7 +67,7 @@ test -f .git/hooks/pre-push && echo "EXISTS" || echo "MISSING"
 **Example user prompt** (if non-plinth hook exists):
 
 ```
-⚠️ Existing pre-push hook detected
+Warning: Existing pre-push hook detected
 
 Your .git/hooks/pre-push file already contains a hook that wasn't installed by plinth.
 
@@ -124,7 +124,7 @@ bash -n .git/hooks/pre-push && echo "VALID" || echo "SYNTAX_ERROR"
 Display installation summary to user:
 
 ```
-✅ Git workflow hooks installed successfully!
+✓ Git workflow hooks installed successfully!
 
 **Installed hooks**:
 - pre-push: Blocks manual version tag pushes
@@ -210,7 +210,7 @@ This intentionally allows pre-release tags since they may have different workflo
 
 **Message**:
 ```
-❌ Not a git repository
+✗ Not a git repository
 
 This skill must be run from the root of a git repository.
 
@@ -225,7 +225,7 @@ Run: git init
 
 **Message**:
 ```
-⚠️ Existing pre-push hook detected
+Warning: Existing pre-push hook detected
 
 Your .git/hooks/pre-push file contains a hook not installed by plinth.
 ```
@@ -238,7 +238,7 @@ Your .git/hooks/pre-push file contains a hook not installed by plinth.
 
 **Message**:
 ```
-❌ Failed to install pre-push hook
+✗ Failed to install pre-push hook
 
 Could not copy hook file to .git/hooks/pre-push or make it executable.
 
@@ -253,7 +253,7 @@ Check permissions on .git/hooks/ directory.
 
 **Message**:
 ```
-❌ Hook has syntax errors
+✗ Hook has syntax errors
 
 The installed hook at .git/hooks/pre-push has bash syntax errors.
 
@@ -297,11 +297,11 @@ This skill can be extended with additional hooks:
 
 After running this skill, verify:
 
-- ✅ pre-push hook installed at `.git/hooks/pre-push`
-- ✅ Hook is executable (`-x` permission)
-- ✅ Hook contains plinth identification comment
-- ✅ Hook blocks version tag pushes (test with dummy tag)
-- ✅ Hook allows normal branch pushes
-- ✅ Hook displays helpful error messages
-- ✅ Emergency override works (`--no-verify`)
-- ✅ Existing hooks backed up if present
+- ✓ pre-push hook installed at `.git/hooks/pre-push`
+- ✓ Hook is executable (`-x` permission)
+- ✓ Hook contains plinth identification comment
+- ✓ Hook blocks version tag pushes (test with dummy tag)
+- ✓ Hook allows normal branch pushes
+- ✓ Hook displays helpful error messages
+- ✓ Emergency override works (`--no-verify`)
+- ✓ Existing hooks backed up if present

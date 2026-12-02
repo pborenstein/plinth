@@ -195,7 +195,7 @@ Installs git hooks that prevent common workflow mistakes:
 ```bash
 git tag v99.99.99
 git push origin v99.99.99
-# ❌ Blocked! Use /releaserator instead
+# ✗ Blocked! Use /releaserator instead
 ```
 
 **Emergency override (use sparingly):**

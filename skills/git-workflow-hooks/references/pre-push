@@ -35,7 +35,7 @@ while read local_ref local_sha remote_ref remote_sha; do
             fi
 
             # Block manual tag push
-            echo -e "${RED}❌ Blocked: Manual version tag push detected${NC}"
+            echo -e "${RED}✗ Blocked: Manual version tag push detected${NC}"
             echo ""
             echo -e "Tag: ${YELLOW}$tag_name${NC}"
             echo ""
