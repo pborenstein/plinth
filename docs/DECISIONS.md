@@ -252,6 +252,26 @@ Registry of key decisions made during plinth development. Search with `grep -i "
 
 ---
 
+### DEC-016: No emoji markers in skill output (2026-12-01)
+
+**Status**: Active
+
+**Context**: A releaserator run marked a breaking change with a warning-sign emoji because the skill instructed it to. Skills also printed colored checks, red X's, and party poppers in status output and hook messages.
+
+**Decision**: Skills use plain text for status: a `**BREAKING**` prefix, `Warning:`, and plain ✓ / ✗. No colored emoji markers in skill instructions, templates, generated changelogs, or scripts.
+
+**Alternatives considered**:
+
+- Keep emojis in instructions but tell Claude not to emit them (instructions leak into output)
+
+**Consequences**:
+
+- Changed releaserator and git-workflow-hooks (including the pre-push script)
+- The 🔵 current-phase marker in IMPLEMENTATION.md is exempt: a machine marker for session skills, not human-facing
+- Installed copies and already-installed hooks keep old output until released and reinstalled
+
+---
+
 ## Superseded/Deprecated
 
 ### DEC-009: Read only current phase for session pickup (2025-12-30)

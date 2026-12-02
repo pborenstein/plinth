@@ -95,3 +95,22 @@ Aligning plugin with agentskills.io specification.
 **Decisions**: None
 
 **Files**: docs/IMPLEMENTATION.md, docs/CONTEXT.md
+
+---
+
+## Entry 25: Remove emoji markers from skills (2026-12-01)
+
+**What**: Replaced colored emoji markers (warning sign, green check, red X, party popper) with plain text in releaserator and git-workflow-hooks.
+
+**Why**: A recent releaserator run used the warning-sign emoji for a breaking change, which the skill instructed.
+
+**How**:
+
+- Breaking changes marked with a `**BREAKING**` prefix; changelog heading is `### BREAKING CHANGES`
+- Warnings start with `Warning:`; checks and failures use plain ✓ / ✗
+- pre-push hook block message now plain text
+- Removed emoji status column markers from IMPLEMENTATION.md phase table
+
+**Decisions**: DEC-016
+
+**Files**: cd759b0 (releaserator), 65c7f49 (git-workflow-hooks), 97c1c8f (docs)

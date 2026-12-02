@@ -2,16 +2,17 @@
 phase: none
 phase_name: Between Phases
 updated: 2026-12-01
-last_commit: c8d5f1c
+last_commit: 65c7f49
 ---
 
 ## Current Focus
 
-Phase 6 (Spec Alignment) closed out. Latest release is v1.4.0. No active phase.
+Phase 6 closed out. Removed emoji markers from releaserator and git-workflow-hooks output (DEC-016).
 
 ## Active Tasks
 
-None.
+- [ ] Push main (unpushed commits since v1.4.0)
+- [ ] Release with releaserator so installed copies pick up the emoji fixes
 
 ## Blockers
 
@@ -19,10 +20,12 @@ None.
 
 ## Context
 
-- Skills: python-project-init, fastapi-sweetener, macos-launchd-service, releaserator, git-workflow-hooks
-- Session tracking lives in the handoff plugin
-- Deferred from Phase 6: validate all skills against agentskills.io spec with skill-validator
+- Latest release: v1.4.0. Unreleased: releaserator and git-workflow-hooks emoji fixes
+- Breaking changes now use a `**BREAKING**` prefix, not a warning-sign emoji
+- Repos with the pre-push hook already installed keep the old message until the skill is rerun
+- Chronicle entries 1-14 have per-phase duplicate numbers (historical); 15+ are global and unique
+- Deferred: validate all skills against agentskills.io spec with skill-validator
 
 ## Next Session
 
-Pick new work. Candidate: the deferred skill-validator pass.
+Push and run releaserator (fix-only changes, expect a patch bump to v1.4.1).
