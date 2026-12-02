@@ -177,7 +177,7 @@ def bump_version(current, bump_type):
 
 **Edge case**: If no version bump needed (only docs/chore commits), ask user:
 ```
-⚠️ No version bump needed (only documentation/chore commits).
+Warning: No version bump needed (only documentation/chore commits).
 Do you want to create a release anyway? (y/N)
 ```
 
@@ -210,10 +210,10 @@ If no PR reference, omit PR link. Always include commit hash link.
 
 **Breaking changes**:
 
-Collect all breaking changes (commits with exclamation mark or BREAKING CHANGE) and add to the top of the relevant section with ⚠️:
+Collect all breaking changes (commits with exclamation mark or BREAKING CHANGE) and add to the top of the relevant section with a **BREAKING** prefix (plain text, no emoji):
 
 ```markdown
-- ⚠️ **BREAKING**: Description of breaking change
+- **BREAKING**: Description of breaking change
 ```
 
 **Extract repo info**:
@@ -398,7 +398,7 @@ gh release view vNEW_VERSION --json url --jq .url
 Output a summary:
 
 ```markdown
-✅ Release vNEW_VERSION created successfully!
+✓ Release vNEW_VERSION created successfully!
 
 **Changes**:
 - Updated VERSION_FILE (OLD_VERSION → NEW_VERSION)
@@ -442,7 +442,7 @@ Templates use `{{VARIABLE}}` substitution syntax:
 | `{{REMOVED}}` | Removed section | "- Dropped support for X" |
 | `{{FIXED}}` | Fixed section | "- Bug fix" |
 | `{{SECURITY}}` | Security section | "- CVE fix" |
-| `{{BREAKING}}` | Breaking changes summary | "⚠️ **BREAKING**: API changed" |
+| `{{BREAKING}}` | Breaking changes summary | "**BREAKING**: API changed" |
 | `{{CHANGELOG_ENTRY}}` | Full changelog entry | (entire entry content) |
 
 ---
@@ -455,7 +455,7 @@ Templates use `{{VARIABLE}}` substitution syntax:
 
 **Message**:
 ```
-❌ Working directory has uncommitted changes.
+✗ Working directory has uncommitted changes.
 Please commit or stash changes before creating a release.
 
 Run: git status
@@ -469,7 +469,7 @@ Run: git status
 
 **Message**:
 ```
-❌ GitHub CLI (gh) not found.
+✗ GitHub CLI (gh) not found.
 
 Install with: brew install gh
 
@@ -484,7 +484,7 @@ After installing, run: gh auth login
 
 **Message**:
 ```
-❌ Version X.Y.Z already exists as git tag.
+✗ Version X.Y.Z already exists as git tag.
 Current version in VERSION_FILE: X.Y.Z
 Existing tag: vX.Y.Z
 
@@ -502,7 +502,7 @@ or delete the tag if it was created in error:
 
 **Message**:
 ```
-⚠️ No commits found since last release vX.Y.Z
+Warning: No commits found since last release vX.Y.Z
 
 Current HEAD: abc1234
 Last release tag: vX.Y.Z (abc1234)
@@ -518,7 +518,7 @@ These are the same commit. Nothing to release.
 
 **Message**:
 ```
-⚠️ No version bump needed (only documentation/chore commits).
+Warning: No version bump needed (only documentation/chore commits).
 
 Commits since v1.2.3:
 - docs: update README
@@ -535,7 +535,7 @@ Do you want to create a release anyway? This will keep version at 1.2.3. (y/N)
 
 **Message**:
 ```
-❌ This plugin is not hosted on GitHub.
+✗ This plugin is not hosted on GitHub.
 
 Remote URL: https://gitlab.com/owner/repo.git
 
@@ -628,7 +628,7 @@ fi
 
 **Solution**:
 ```
-❌ GitHub CLI authentication failed.
+✗ GitHub CLI authentication failed.
 
 Run: gh auth login
 
@@ -652,15 +652,15 @@ Then try creating the release again.
 
 After running releaserator, verify:
 
-- ✅ CHANGELOG.md created or updated with new entry
-- ✅ CHANGELOG.md follows Keep A Changelog format
-- ✅ Version file updated correctly (plugin.json, package.json, pyproject.toml, or Cargo.toml)
-- ✅ Git commit created with conventional commit message
-- ✅ Annotated git tag created (not lightweight)
-- ✅ Tag pushed to remote
-- ✅ GitHub release created with correct notes
-- ✅ Release URL accessible and displays correctly
-- ✅ All links in changelog work (commit hashes, PR numbers)
-- ✅ Changelog sections correctly categorized (Added/Fixed/etc)
-- ✅ Breaking changes marked with ⚠️ if present
-- ✅ No errors or warnings during execution
+- ✓ CHANGELOG.md created or updated with new entry
+- ✓ CHANGELOG.md follows Keep A Changelog format
+- ✓ Version file updated correctly (plugin.json, package.json, pyproject.toml, or Cargo.toml)
+- ✓ Git commit created with conventional commit message
+- ✓ Annotated git tag created (not lightweight)
+- ✓ Tag pushed to remote
+- ✓ GitHub release created with correct notes
+- ✓ Release URL accessible and displays correctly
+- ✓ All links in changelog work (commit hashes, PR numbers)
+- ✓ Changelog sections correctly categorized (Added/Fixed/etc)
+- ✓ Breaking changes marked with **BREAKING** prefix if present
+- ✓ No errors or warnings during execution

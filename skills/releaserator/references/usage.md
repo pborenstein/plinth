@@ -107,11 +107,11 @@ Releaserator generates Keep A Changelog formatted entries:
 - Handle null values in user data ([#43](link)) ([789abcd](link))
 ```
 
-**Breaking changes** are marked with ⚠️:
+**Breaking changes** are marked with a **BREAKING** prefix:
 ```markdown
 ### Added
 
-- ⚠️ **BREAKING**: New API authentication method
+- **BREAKING**: New API authentication method
 ```
 
 ### What Gets Created/Updated
@@ -163,10 +163,10 @@ git status
 $ /releaserator
 
 Checking pre-flight...
-✅ Working directory clean
-✅ Session up-to-date (CONTEXT.md updated today)
-✅ GitHub CLI installed and authenticated
-✅ No existing tags (first release)
+✓ Working directory clean
+✓ Session up-to-date (CONTEXT.md updated today)
+✓ GitHub CLI installed and authenticated
+✓ No existing tags (first release)
 
 Analyzing commits...
 Found 44 commits:
@@ -178,16 +178,16 @@ Found 44 commits:
 Version bump: MINOR (1.0.0 → 1.1.0)
 
 Generating CHANGELOG.md...
-✅ Created CHANGELOG.md with 23 entries
+✓ Created CHANGELOG.md with 23 entries
 
 Updating plugin.json...
-✅ Updated version: 1.0.0 → 1.1.0
+✓ Updated version: 1.0.0 → 1.1.0
 
 Committing changes...
-✅ Commit: abc1234 "chore: bump version to 1.1.0"
+✓ Commit: abc1234 "chore: bump version to 1.1.0"
 
 Creating tag...
-✅ Created tag v1.1.0
+✓ Created tag v1.1.0
 
 Ready to push to remote?
 - Commit: abc1234 "chore: bump version to 1.1.0"
@@ -196,13 +196,13 @@ Ready to push to remote?
 Continue? (y/N): y
 
 Pushing to remote...
-✅ Pushed commit to main
-✅ Pushed tag v1.1.0
+✓ Pushed commit to main
+✓ Pushed tag v1.1.0
 
 Creating GitHub release...
-✅ Release created: https://github.com/owner/repo/releases/tag/v1.1.0
+✓ Release created: https://github.com/owner/repo/releases/tag/v1.1.0
 
-🎉 Release v1.1.0 created successfully!
+Release v1.1.0 created successfully!
 
 View release: https://github.com/owner/repo/releases/tag/v1.1.0
 View changelog: https://github.com/owner/repo/blob/main/CHANGELOG.md
@@ -219,21 +219,21 @@ Found 7 commits:
 - 3 fix: commits
 - 2 docs: commits
 
-⚠️ BREAKING CHANGE detected in:
+Warning: BREAKING CHANGE detected in:
   feat!: change authentication API (#45)
 
 Version bump: MAJOR (1.1.0 → 2.0.0)
 
-Breaking changes will be marked with ⚠️ in changelog.
+Breaking changes will be marked with a **BREAKING** prefix in changelog.
 
 Continue? (y/N): y
 
 Updating CHANGELOG.md...
-✅ Prepended entry for v2.0.0
+✓ Prepended entry for v2.0.0
 
 [... rest of release process ...]
 
-🎉 Release v2.0.0 created successfully!
+Release v2.0.0 created successfully!
 ```
 
 ### No Version Bump Needed
@@ -247,7 +247,7 @@ Found 3 commits:
 - docs: fix typo
 - chore: update gitignore
 
-⚠️ No version bump needed (only documentation/chore commits).
+Warning: No version bump needed (only documentation/chore commits).
 
 Do you want to create a release anyway? This will keep version at 1.1.0. (y/N): n
 
@@ -259,7 +259,7 @@ Release canceled. No changes made.
 ### Uncommitted Changes
 
 ```
-❌ Working directory has uncommitted changes.
+✗ Working directory has uncommitted changes.
 Please commit or stash changes before creating a release.
 
 Run: git status
@@ -270,7 +270,7 @@ Run: git status
 ### GitHub CLI Not Found
 
 ```
-❌ GitHub CLI (gh) not found.
+✗ GitHub CLI (gh) not found.
 
 Install with: brew install gh
 
@@ -282,7 +282,7 @@ After installing, run: gh auth login
 ### GitHub CLI Not Authenticated
 
 ```
-❌ GitHub CLI authentication failed.
+✗ GitHub CLI authentication failed.
 
 Run: gh auth login
 
@@ -294,7 +294,7 @@ Then try creating the release again.
 ### Not on GitHub
 
 ```
-❌ This repository is not hosted on GitHub.
+✗ This repository is not hosted on GitHub.
 
 Remote URL: https://gitlab.com/owner/repo.git
 

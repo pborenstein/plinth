@@ -1,7 +1,7 @@
 ## [{{VERSION}}] - {{DATE}}
 
 {{#BREAKING}}
-### ⚠️ BREAKING CHANGES
+### BREAKING CHANGES
 
 {{BREAKING}}
 

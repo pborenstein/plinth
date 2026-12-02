@@ -149,7 +149,7 @@ https://github.com/owner/repo/releases/tag/v1.2.3
 **Error handling**:
 ```bash
 if ! gh release create "$VERSION_TAG" --title "$RELEASE_TITLE" --notes-file "$NOTES_FILE" --generate-notes; then
-    echo "❌ Failed to create GitHub release"
+    echo "✗ Failed to create GitHub release"
     echo "Tag exists but release creation failed. You can create it manually:"
     echo "  gh release create $VERSION_TAG"
     exit 1
@@ -199,7 +199,7 @@ fi
 ### Not Authenticated
 
 ```
-❌ GitHub CLI authentication failed.
+✗ GitHub CLI authentication failed.
 
 Run: gh auth login
 
@@ -209,7 +209,7 @@ Then try creating the release again.
 ### Not on GitHub
 
 ```
-❌ This repository is not hosted on GitHub.
+✗ This repository is not hosted on GitHub.
 
 Remote URL: https://gitlab.com/owner/repo.git
 
@@ -220,7 +220,7 @@ GitLab and Gitea support coming soon!
 ### CLI Not Found
 
 ```
-❌ GitHub CLI (gh) not found.
+✗ GitHub CLI (gh) not found.
 
 Install with:
   brew install gh
