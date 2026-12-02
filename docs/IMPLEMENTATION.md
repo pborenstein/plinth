@@ -2,7 +2,7 @@
 
 Living document tracking progress on the Claude Code plugin for project environment setup.
 
-**Last updated**: 2026-02-13
+**Last updated**: 2026-12-01
 
 ---
 
@@ -16,37 +16,36 @@ Living document tracking progress on the Claude Code plugin for project environm
 | Phase 3: Token-Efficient Documentation | ✅ Complete | Optimize documentation system for LLM token efficiency | Merged via PR #2 |
 | Phase 4: Release Management | ✅ Complete | Releaserator skill, documentation polish | v1.1.0-v1.1.5 |
 | Phase 5: Workflow Protection | ✅ Complete | Git hooks to prevent workflow mistakes | v1.2.0 |
-| Phase 6: Spec Alignment | 🔄 In Progress | Align with agentskills.io specification | v1.2.1+ |
+| Phase 6: Spec Alignment | ✅ Complete | Align with agentskills.io specification | v1.2.1-v1.4.0 |
 
 ---
 
 ## Current Phase
 
-### Phase 6: Spec Alignment (2026-02-13 - Present)
-
-**Goal**: Align plugin structure with https://agentskills.io/specification using skill-validator tool.
-
-**Tasks**:
-- ✅ Migrate session-pickup to skills/session-pickup/SKILL.md
-- ✅ Migrate session-wrapup to skills/session-wrapup/SKILL.md
-- ✅ Remove obsolete commands (migrate-to-token-efficient, python-env-setup, python-project-init)
-- ✅ Rename all skills' templates/ to assets/
-- ✅ Move user docs to references/usage.md (fastapi-scaffold, macos-launchd-service, releaserator)
-- ✅ Move git-workflow-hooks pre-push to references/
-- ✅ Standardize SKILL.md template variable syntax ({{VARIABLE}})
-- ✅ Version bump to 1.2.1
-- ✅ Fix broken references (session-pickup description)
-- ✅ Refactor fastapi-scaffold to fastapi-sweetener (additive, not generative)
-- ✅ Update python-project-init to use Click for subcommands
-- ✅ Document new workflow in README.md
-- ✅ Make releaserator version-file agnostic (support plugin.json, package.json, pyproject.toml, Cargo.toml)
-- ⏳ Validate all skills against spec with skill-validator (deferred)
-
-**Releases**: v1.2.1, v1.3.0
+No active phase. Next phase starts when new work is identified.
 
 ---
 
 ## Completed Phases
+
+### Phase 6: Spec Alignment (2026-02-13 - 2026-03-28)
+
+**Core Implementation**:
+
+- Restructured skills to agentskills.io spec (assets/, references/, {{VARIABLE}} syntax)
+- Migrated session commands to skills, removed obsolete commands
+- Refactored fastapi-scaffold to fastapi-sweetener (additive)
+- Extracted project-tracking and session skills to handoff plugin
+- Modernized macos-launchd-service templates (bootstrap/bootout, dev.sh subcommands)
+- Made releaserator version-file agnostic (plugin.json, package.json, pyproject.toml, Cargo.toml)
+
+**Deferred**: Validate all skills against spec with skill-validator
+
+**Releases**: v1.2.1, v1.2.2, v1.3.0, v1.4.0
+
+See: chronicles/phase-6-spec-alignment.md
+
+---
 
 ### Phase 5: Workflow Protection (2026-01-20)
 
@@ -80,8 +79,6 @@ See: chronicles/phase-5-workflow-protection.md
 See: chronicles/phase-4-release-management.md
 
 ---
-
-## Completed Phases
 
 ### Phase 3: Token-Efficient Documentation (2026-01-01)
 
@@ -148,11 +145,10 @@ See PLUGIN-DEVELOPMENT-HANDBOOK.md for complete guide.
 
 ## Quick Reference
 
-**Current phase**: Phase 5 - Workflow Protection ✅ Complete
+**Current phase**: None (Phase 6 complete)
 **Branch**: main
 
 **Key metrics**:
 
-- Commands: 5 (session-pickup, session-wrapup, python-env-setup, python-project-init, migrate-to-token-efficient)
-- Skills: 6 (project-tracking, macos-launchd-service, fastapi-scaffold, python-project-init, releaserator, git-workflow-hooks)
-- Documentation: Token-efficient system with CONTEXT.md hot state
+- Skills: 5 (python-project-init, fastapi-sweetener, macos-launchd-service, releaserator, git-workflow-hooks)
+- Session tracking: moved to handoff plugin

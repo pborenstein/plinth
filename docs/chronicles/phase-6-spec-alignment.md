@@ -83,3 +83,15 @@ Aligning plugin with agentskills.io specification.
 **Decisions**: None
 
 **Files**: skills/releaserator/SKILL.md, skills/releaserator/references/usage.md
+
+---
+
+## Entry 24: Phase 6 close-out (2026-12-01)
+
+**What**: Marked Phase 6 complete. v1.4.0 had already been released on 2026-03-28; tracking docs were never updated after the release.
+
+**Why**: All Phase 6 tasks done except skill-validator validation, which stays deferred.
+
+**Decisions**: None
+
+**Files**: docs/IMPLEMENTATION.md, docs/CONTEXT.md
